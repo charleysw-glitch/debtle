@@ -5,7 +5,7 @@
     "test": "vitest run", "test:watch": "vitest", "test:e2e": "playwright test",
     "data:build": ".venv/bin/python scripts/preprocess_ids.py", "test:data": ".venv/bin/python -m pytest tests/test_data.py -q"
   },
-  "dependencies": {"react": "^19.1.0", "react-dom": "^19.1.0", "d3-hierarchy": "^3.1.2", "lucide-react": "^0.468.0"},
+  "dependencies": {"@vercel/analytics": "^2.0.1", "react": "^19.1.0", "react-dom": "^19.1.0", "d3-hierarchy": "^3.1.2", "lucide-react": "^0.468.0"},
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0", "tailwindcss": "^4.1.0", "@vitejs/plugin-react": "^4.5.0", "vite": "^6.3.0", "typescript": "~5.8.3",
     "@types/react": "^19.1.0", "@types/react-dom": "^19.1.0", "@types/d3-hierarchy": "^3.1.7", "@types/node": "^22.15.0",
