@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import pool from '../src/data/daily-pool-v1.json' with { type: 'json' };
-import { addCalendarDays, dailyPuzzle, puzzleDate } from '../src/game/daily';
-import type { Outcome } from '../src/game/comparison';
+import { addCalendarDays, dailyPuzzle, puzzleDate } from '../src/game/daily.js';
+import type { Outcome } from '../src/game/comparison.js';
 
 const countries = new Set(pool.countries);
 export const PLAYER_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

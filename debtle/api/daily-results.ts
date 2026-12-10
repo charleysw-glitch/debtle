@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { handleDailyResults } from '../server/daily-results';
-import { neonResultsStore } from '../server/neon-results';
+import { handleDailyResults } from '../server/daily-results.js';
+import { neonResultsStore } from '../server/neon-results.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const connection = process.env.DATABASE_URL;

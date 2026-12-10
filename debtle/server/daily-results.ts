@@ -1,6 +1,6 @@
-import { dailyPuzzle, puzzleDate } from '../src/game/daily';
-import { privateKey, validPuzzleId, validateSubmission } from './results-validation';
-import type { ResultsStore } from './results-store';
+import { dailyPuzzle, puzzleDate } from '../src/game/daily.js';
+import { privateKey, validPuzzleId, validateSubmission } from './results-validation.js';
+import type { ResultsStore } from './results-store.js';
 
 export interface ResultsDependencies {
   store: ResultsStore;

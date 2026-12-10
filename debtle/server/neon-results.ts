@@ -1,5 +1,5 @@
 import { neon } from '@neondatabase/serverless';
-import { createResultsStore } from './results-store';
+import { createResultsStore } from './results-store.js';
 
 export function neonResultsStore(connectionString: string) {
   const sql = neon(connectionString, { fetchOptions: { signal: undefined } });

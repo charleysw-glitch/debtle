@@ -1,4 +1,4 @@
-import type { DailySummary, Outcome, RecordedSummary } from '../src/game/comparison';
+import type { DailySummary, Outcome, RecordedSummary } from '../src/game/comparison.js';
 
 export interface Statement { text: string; params: unknown[] }
 export interface SqlExecutor {
