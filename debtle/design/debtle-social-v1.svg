@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Debtle — Guess the country from its creditors</title>
+  <desc id="description">A daily country guessing game. One country, six guesses, every day. The creditor treemap is an invented example, not a puzzle answer.</desc>
+  <defs>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#164c40" flood-opacity=".08"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="#f8f9fb"/>
+  <rect width="1200" height="8" fill="#164c40"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#203c34">
+    <g transform="translate(58 53) scale(1.25)"><rect width="48" height="48" rx="14" fill="#164c40"/><rect x="10" y="10" width="16" height="28" rx="3" fill="#77c4ad"/><rect x="29" y="10" width="9" height="15" rx="2" fill="#e9b889"/><rect x="29" y="28" width="9" height="10" rx="2" fill="#c5b2ed"/></g>
+    <text x="136" y="100" font-size="55" font-weight="750" letter-spacing="-3">debtle<tspan fill="#85a493">.</tspan></text>
+    <text x="1142" y="87" text-anchor="end" font-size="16" font-weight="600" letter-spacing="2.2" fill="#6f8279">A DAILY GEOGRAPHY GAME</text>
+
+    <text x="58" y="248" font-size="54" font-weight="550" letter-spacing="-2">Guess the country</text>
+    <text x="58" y="318" font-family="Georgia, 'Noto Serif', serif" font-size="51" font-style="italic" letter-spacing="-1.8" fill="#51826e">from its creditors.</text>
+    <text x="61" y="380" font-size="22" fill="#5b7167">One country. Six guesses. Every day.</text>
+
+    <g filter="url(#shadow)">
+      <rect x="630" y="164" width="512" height="398" rx="17" fill="#ffffff" stroke="#e4e9e6"/>
+    </g>
+    <text x="650" y="198" font-size="14" font-weight="600" letter-spacing="1.5" fill="#6f8279">WHO OWES THIS DEBT?</text>
+    <g transform="translate(649 216)"><g transform="translate(0 0)">
+    <rect width="283" height="173" rx="3" fill="#297b68"/>
+    <text x="17" y="36" font-size="23" font-weight="600" fill="#ffffff">World Bank</text>
+    <text x="17" y="69" font-size="25" fill="#ffffff" opacity=".92">35%</text>
+  </g>
+<g transform="translate(0 177)">
+    <rect width="283" height="123" rx="3" fill="#3e72a9"/>
+    <text x="17" y="36" font-size="23" font-weight="600" fill="#ffffff">China</text>
+    <text x="17" y="69" font-size="25" fill="#ffffff" opacity=".92">25%</text>
+  </g>
+<g transform="translate(287 0)">
+    <rect width="187" height="148" rx="3" fill="#dfa06d"/>
+    <text x="17" y="36" font-size="23" font-weight="600" fill="#382516">Bondholders</text>
+    <text x="17" y="69" font-size="25" fill="#382516" opacity=".92">20%</text>
+  </g>
+<g transform="translate(287 152)">
+    <rect width="91" height="148" rx="3" fill="#ae95cc"/>
+    <text x="17" y="36" font-size="16" font-weight="600" fill="#30203e">IMF</text>
+    <text x="17" y="69" font-size="21" fill="#30203e" opacity=".92">10%</text>
+  </g>
+<g transform="translate(382 152)">
+    <rect width="92" height="148" rx="3" fill="#a0a8b3"/>
+    <text x="17" y="36" font-size="16" font-weight="600" fill="#25303a"><tspan x="17" dy="0">Other</tspan><tspan x="17" dy="22">lenders</tspan></text>
+    <text x="17" y="95" font-size="21" fill="#25303a" opacity=".92">10%</text>
+  </g></g>
+    <text x="650" y="542" font-size="14" fill="#6f8279">Illustrative creditor mix</text>
+
+    <rect x="58" y="477" width="270" height="64" rx="32" fill="#164c40"/>
+    <text x="86" y="517" font-size="24" font-weight="600" fill="#ffffff">playdebtle.com</text>
+    <path d="M288 502l8 8-8 8m-10-8h18" fill="none" stroke="#77c4ad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="576" font-size="17" fill="#6f8279">Built on real World Bank debt data</text>
+  </g>
+</svg>
