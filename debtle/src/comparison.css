@@ -1,0 +1,25 @@
+.daily-comparison{margin:24px 0;padding:22px;border:1px solid var(--border);border-radius:13px;background:var(--surface);text-align:left}
+.comparison-heading{display:flex;align-items:center;gap:9px;color:var(--accent)}
+.comparison-heading h3{font-size:15px;font-weight:600;letter-spacing:-.3px}
+.comparison-message{margin-top:16px;min-height:59px}
+.comparison-headline{font-size:24px;line-height:1.25;letter-spacing:-.7px;font-weight:500}
+.comparison-headline strong{font-weight:650;color:var(--accent)}
+.comparison-muted{font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px}
+.comparison-muted strong{font-weight:600;color:var(--text)}
+.comparison-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;list-style:none;margin:20px 0 10px;padding:0}
+.comparison-chart li{min-width:0;text-align:center}
+.comparison-column{height:138px;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:7px;border-bottom:1px solid var(--border)}
+.comparison-percent{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.comparison-bar{background:#b7cbbf;border-radius:5px 5px 0 0;min-width:0;max-height:110px}
+.comparison-label{display:block;margin-top:9px;font-size:11px;color:var(--muted);line-height:1.4}
+.comparison-you{display:block;font-size:8px;letter-spacing:1.1px;font-weight:700;min-height:16px;margin-top:5px;color:var(--accent)}
+.is-you .comparison-bar{background:var(--accent)}
+.is-you .comparison-label,.is-you .comparison-percent{color:var(--accent);font-weight:650}
+.comparison-sample{font-size:10px;color:var(--muted);line-height:1.6}
+.comparison-retry{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:550;color:var(--accent);border:1px solid var(--border);padding:9px 12px;margin:12px 0 0;border-radius:7px}
+.comparison-explainer{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);color:var(--muted);font-size:10px}
+.comparison-explainer summary{cursor:pointer;width:fit-content}
+.comparison-explainer p{margin-top:8px;line-height:1.65}
+[data-theme=dark] .comparison-bar{background:#385448}
+[data-theme=dark] .is-you .comparison-bar{background:var(--accent)}
+@media(max-width:600px){.daily-comparison{padding:18px 15px}.comparison-headline{font-size:22px}.comparison-chart{gap:6px}.comparison-label{font-size:10px}.comparison-heading h3{font-size:14px}}
