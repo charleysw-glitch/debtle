@@ -23,10 +23,8 @@ export function useDailyComparison(puzzleId: string, guesses: string[], outcome:
           return;
         }
         setState({ status: 'error', error: code });
-        try {
-          const data = await getDailySummary(puzzleId, controller.signal);
-          if (!controller.signal.aborted) setState({ status: 'error', error: code, data });
-        } catch { /* The saved game remains usable when comparisons are offline. */ }
+        // Aggregate reads cannot confirm this browser's submission. Wait for a
+        // successful POST before displaying a distribution with a "YOU" marker.
       }
     }
     void submit();

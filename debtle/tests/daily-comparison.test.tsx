@@ -55,6 +55,25 @@ describe('daily comparison panel', () => {
     await screen.findByText(/different result has already been counted/);
     expect(screen.queryByText('Better than')).not.toBeInTheDocument();
   });
+  it('does not show other totals or a zero-percent YOU marker for an unconfirmed two-guess result', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.mocked(recordDailyResult).mockRejectedValue(new ComparisonError('unavailable'));
+      vi.mocked(getDailySummary).mockResolvedValue({ ...summary, total: 1, counts: [0, 0, 1, 0, 0, 0, 0] });
+      render(<DailyComparison puzzleId="today" progress={{ status: 'won', guesses: ['KEN', 'BGD'] }}/>);
+      await act(async () => { await vi.advanceTimersByTimeAsync(1600); });
+      expect(screen.getByText(/couldn’t confirm your result/)).toBeInTheDocument();
+      expect(screen.queryByRole('list')).not.toBeInTheDocument();
+      expect(screen.queryByText('YOU')).not.toBeInTheDocument();
+      expect(screen.queryByText(/Updates throughout the day/)).not.toBeInTheDocument();
+      expect(getDailySummary).not.toHaveBeenCalled();
+      vi.mocked(recordDailyResult).mockResolvedValue({ ...summary, total: 2, counts: [0, 1, 1, 0, 0, 0, 0], recordedOutcome: 2 });
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Retry comparison' })); });
+      expect(screen.getByRole('listitem', { name: /2 guesses: 1 completed games, 50 percent. Your result/ })).toHaveClass('is-you');
+      expect(screen.getByText(/2 completed games/)).toBeInTheDocument();
+      expect(recordDailyResult).toHaveBeenLastCalledWith('today', ['KEN', 'BGD'], 2, expect.any(AbortSignal));
+    } finally { vi.useRealTimers(); }
+  });
   it('discards a late response from a previous puzzle', async () => {
     let completePrevious!: (s: RecordedSummary) => void;
     vi.mocked(recordDailyResult).mockImplementationOnce(() => new Promise(resolve => { completePrevious = resolve; }));
