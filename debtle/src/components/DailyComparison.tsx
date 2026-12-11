@@ -33,7 +33,7 @@ function CompletedComparison({ puzzleId, progress, outcome }: { puzzleId: string
       {result.status === 'loading' && <p className="comparison-muted">Adding your result to today’s comparison…</p>}
       {result.status === 'error' && <p className="comparison-muted">{errorText}</p>}
       {comparison && <><p className="comparison-headline">{outcome === 7 ? <>{comparison.tiedPercent}% also went unsolved</> : <>Better than <strong>{comparison.betterPercent}%</strong></>}</p><p className="comparison-muted">{outcome === 7 ? 'of other completed games today.' : <>of other completed games today. <strong>{comparison.tiedPercent}%</strong> matched your result.</>}</p></>}
-      {result.status === 'ready' && !comparison && <><p className="comparison-headline">You’re among today’s first players.</p><p className="comparison-muted">Your result is counted. Comparisons appear after {MIN_COMPARISON_RESULTS} completed games.</p></>}
+      {result.status === 'ready' && !comparison && <><p className="comparison-headline">You’re among today’s first players.</p><p className="comparison-muted">Your result is counted. Your percentile ranking will appear after {MIN_COMPARISON_RESULTS} completed games.</p></>}
     </div>
     {result.status === 'ready' && result.data && <><ComparisonChart summary={result.data} outcome={outcome}/><p className="comparison-sample">{result.data.total.toLocaleString()} completed {result.data.total === 1 ? 'game' : 'games'}{result.stale ? ' · Last available totals' : ' · Updates throughout the day'}</p></>}
     {result.status === 'error' && result.error !== 'storage' && result.error !== 'conflict' && <button className="comparison-retry" onClick={result.retry}><RefreshCw size={13} aria-hidden="true"/>Retry comparison</button>}
