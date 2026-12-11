@@ -42,10 +42,42 @@ test('database errors leave the completed result usable and allow retry', async 
   await page.route('**/api/daily-results*', route => unavailable ? route.fulfill({ status: 503, json: { error: 'comparison_unavailable' } }) : route.fulfill({ json: summary }));
   await page.addInitScript(({ date, guesses }) => localStorage.setItem('debtle:v1', JSON.stringify({ version: 1, daily: { [date]: { guesses, status: 'won' } } })), { date, guesses: [...wrong, puzzle.answer] });
   await page.goto('/');
-  await expect(page.getByText(/temporarily unavailable/)).toBeVisible();
+  await expect(page.getByText(/couldn’t confirm your result/)).toBeVisible();
+  await expect(page.locator('.comparison-chart')).toHaveCount(0);
   await expect(page.getByText('You got it in 3 of 6 guesses. Well done!')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Share results', exact: true })).toBeEnabled();
   unavailable = false;
   await page.getByRole('button', { name: 'Retry comparison' }).click();
   await expect(page.locator('.comparison-headline')).toHaveText('Better than 60%');
+});
+
+test('reload recovers a saved two-guess result after a rejected submission', async ({ page }) => {
+  let rejected = true;
+  let firstPlayerId: string | undefined;
+  const guesses = [wrong[0], puzzle.answer];
+  await page.route('**/api/daily-results*', async route => {
+    if (route.request().method() === 'GET') {
+      await route.fulfill({ json: { ...summary, total: 1, counts: [0, 0, 1, 0, 0, 0, 0] } });
+      return;
+    }
+    const submission = route.request().postDataJSON();
+    expect(submission.guesses).toEqual(guesses);
+    firstPlayerId ??= submission.playerId;
+    expect(submission.playerId).toBe(firstPlayerId);
+    await route.fulfill(rejected
+      ? { status: 403, json: { error: 'origin_not_allowed' } }
+      : { json: { ...summary, total: 2, counts: [0, 1, 1, 0, 0, 0, 0], recordedOutcome: 2 } });
+  });
+  await page.addInitScript(({ date, guesses }) => {
+    if (!localStorage.getItem('debtle:v1')) localStorage.setItem('debtle:v1', JSON.stringify({ version: 1, daily: { [date]: { guesses, status: 'won' } } }));
+  }, { date, guesses });
+  await page.goto('/');
+  await expect(page.getByText(/couldn’t confirm your result/)).toBeVisible();
+  await expect(page.locator('.comparison-chart')).toHaveCount(0);
+  rejected = false;
+  await page.reload();
+  await expect(page.getByText('You got it in 2 of 6 guesses. Well done!')).toBeVisible();
+  await expect(page.locator('.comparison-chart .is-you .comparison-label')).toHaveText('2');
+  await expect(page.locator('.comparison-chart .is-you .comparison-percent')).toHaveText('50%');
+  await expect(page.locator('.comparison-sample')).toContainText('2 completed games');
 });

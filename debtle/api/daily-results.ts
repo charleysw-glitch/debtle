@@ -13,7 +13,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   for (const [key, value] of Object.entries(req.headers)) if (value) headers.set(key, Array.isArray(value) ? value.join(',') : value);
   const method = req.method || 'GET';
   const body = ['GET', 'HEAD'].includes(method) ? undefined : typeof req.body === 'string' ? req.body : JSON.stringify(req.body ?? null);
-  const origins = ['https://playdebtle.com', 'https://www.playdebtle.com'];
+  // Keep the original shared links working as well as the custom domain.
+  // Vercel's system variables do not include every alias attached to a project.
+  const origins = [
+    'https://playdebtle.com', 'https://www.playdebtle.com',
+    'https://debtle-five.vercel.app', 'https://debtle-charleysw-glitch.vercel.app',
+    'https://debtle-git-main-charleysw-glitch.vercel.app',
+  ];
   for (const host of [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]) if (host) origins.push(`https://${host}`);
   if (!process.env.VERCEL_ENV) origins.push('http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:5173');
   try {

@@ -26,7 +26,7 @@ function CompletedComparison({ puzzleId, progress, outcome }: { puzzleId: string
   const errorText = result.error === 'storage' ? 'Browser storage is unavailable, so we cannot count your result reliably.'
     : result.error === 'conflict' ? 'A different result has already been counted for this browser today.'
       : result.error === 'rate_limited' ? 'Too many requests. Please wait a minute before trying again.'
-        : 'Today’s comparison is temporarily unavailable. Your game result is unchanged.';
+        : 'We couldn’t confirm your result in today’s comparison. Your saved game is unchanged. Please retry.';
   return <section className="daily-comparison" aria-labelledby="daily-comparison-heading" aria-busy={result.status === 'loading'}>
     <div className="comparison-heading"><ChartNoAxesColumnIncreasing size={18} aria-hidden="true"/><h3 id="daily-comparison-heading">How you compare today</h3></div>
     <div className="comparison-message" aria-live="polite">
@@ -35,7 +35,7 @@ function CompletedComparison({ puzzleId, progress, outcome }: { puzzleId: string
       {comparison && <><p className="comparison-headline">{outcome === 7 ? <>{comparison.tiedPercent}% also went unsolved</> : <>Better than <strong>{comparison.betterPercent}%</strong></>}</p><p className="comparison-muted">{outcome === 7 ? 'of other completed games today.' : <>of other completed games today. <strong>{comparison.tiedPercent}%</strong> matched your result.</>}</p></>}
       {result.status === 'ready' && !comparison && <><p className="comparison-headline">You’re among today’s first players.</p><p className="comparison-muted">Your result is counted. Comparisons appear after {MIN_COMPARISON_RESULTS} completed games.</p></>}
     </div>
-    {result.data && <><ComparisonChart summary={result.data} outcome={outcome}/><p className="comparison-sample">{result.data.total.toLocaleString()} completed {result.data.total === 1 ? 'game' : 'games'}{result.stale ? ' · Last available totals' : ' · Updates throughout the day'}</p></>}
+    {result.status === 'ready' && result.data && <><ComparisonChart summary={result.data} outcome={outcome}/><p className="comparison-sample">{result.data.total.toLocaleString()} completed {result.data.total === 1 ? 'game' : 'games'}{result.stale ? ' · Last available totals' : ' · Updates throughout the day'}</p></>}
     {result.status === 'error' && result.error !== 'storage' && result.error !== 'conflict' && <button className="comparison-retry" onClick={result.retry}><RefreshCw size={13} aria-hidden="true"/>Retry comparison</button>}
     <details className="comparison-explainer"><summary>How is this calculated?</summary><p>Daily Challenge finishes only, including games that ended unsolved. Fewer guesses rank higher; a solve in six ranks above unsolved. Your own result is excluded from the percentage comparison, and ties are shown separately. Unfinished games and Practice Mode are excluded. One result per browser and daily puzzle.</p></details>
   </section>;
